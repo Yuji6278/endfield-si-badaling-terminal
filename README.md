@@ -1,7 +1,9 @@
 # 终末地 · 祀 八达岭终端 (`endfield-si-badaling-terminal`)
 
 > **版本**：`v0.2.1` ｜ **类型**：Wallpaper Engine Web 壁纸 ｜ **协议**：GNU AGPLv3  
-> **GitHub 主页**：<https://github.com/Yuji6278/endfield-si-badaling-terminal> ｜ **Release 下载**：<https://github.com/Yuji6278/endfield-si-badaling-terminal/releases>
+> **GitHub 主页**：<https://github.com/Yuji6278/endfield-si-badaling-terminal>  
+> **Release 下载**：<https://github.com/Yuji6278/endfield-si-badaling-terminal/releases>  
+> **Steam 创意工坊**（已上架 Wallpaper Engine）：[工坊页面 #3856079681](https://steamcommunity.com/sharedfiles/filedetails/?id=3856079681)
 
 基于《明日方舟：终末地》「祀 × 八达岭长城联动」主题制作的 Wallpaper Engine 桌面终端壁纸。开箱即带官方宣传静帧底图与无缝循环基建配乐，并支持在 Wallpaper Engine 属性栏一键挂载自定义动态视频、底图、背景音乐与可选的本地伴侣数据面板。
 
@@ -21,7 +23,7 @@
 
 ## 快速导入 Wallpaper Engine
 
-本仓库根目录即为完整的 Wallpaper Engine Web 工程结构，无需编译构建：
+> **最省事方式**：本项目已上架 Steam 创意工坊，可直接在 [Steam 创意工坊 #3856079681](https://steamcommunity.com/sharedfiles/filedetails/?id=3856079681) 一键订阅使用；如需离线部署或自行二次修改，请按下方本地导入步骤操作（本仓库根目录即为完整的 WE Web 工程结构，无需编译构建）：
 
 ### 方式一：放入 `myprojects` 目录（最推荐，完整加载右侧属性栏）
 1. 点击右上角 **Code → Download ZIP**（或前往 **Releases** 下载发布包）。
@@ -100,7 +102,7 @@
 2. **架构致谢**：整体 16:9 终端布局思路与属性面板设计参考了开源项目 [Entropy-Increase-Team/endfield-wallpaper](https://github.com/Entropy-Increase-Team/endfield-wallpaper)（Steam 创意工坊 `3672679344`，原作者 `@SkillyNotFound`，AGPLv3）。本项目前端代码均为独立重写，仍遵循 AGPLv3 开源并向原作者与原画师致谢。
 3. **官方与外部素材归属**：
    - 本作品为**非官方免费同人二次创作**，**严禁任何形式的商用、收费分发或二次贩卖**。
-   - 角色形象、八达岭联动宣传静帧（`assets/image/shi_poster.jpg`）及基建背景配乐（`assets/audio/bgm_default.ogg`）版权均归 **上海鹰角网络科技有限公司 / 塞壬唱片** 及原画师所有，如涉侵权请联系删除。
+   - 角色形象、八达岭联动宣传静帧（`assets/image/shi_poster.jpg`）及基建背景配乐（`assets/audio/bgm_default.ogg`）版权均归 **上海鹰角网络科技有限公司 / 铁痕电台** 及原画师所有，如涉侵权请联系删除。
    - 说明文档中提及的外部动态视频来源为 Steam 创意工坊 `3824531709`「祀」（作者 `Neutralの九黎`），本仓库未包含其视频文件。
 4. **字体许可**：
    - `AlimamaShuHeiTi-Bold.ttf`（阿里妈妈数黑体）：免费商用授权。
