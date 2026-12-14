@@ -1,6 +1,7 @@
 # 终末地 · 祀 八达岭终端 (`endfield-si-badaling-terminal`)
 
-> **版本**：`v0.2.1` ｜ **类型**：Wallpaper Engine Web 壁纸 ｜ **协议**：GNU AGPLv3
+> **版本**：`v0.2.1` ｜ **类型**：Wallpaper Engine Web 壁纸 ｜ **协议**：GNU AGPLv3  
+> **GitHub 主页**：<https://github.com/Yuji6278/endfield-si-badaling-terminal> ｜ **Release 下载**：<https://github.com/Yuji6278/endfield-si-badaling-terminal/releases>
 
 基于《明日方舟：终末地》「祀 × 八达岭长城联动」主题制作的 Wallpaper Engine 桌面终端壁纸。开箱即带官方宣传静帧底图与无缝循环基建配乐，并支持在 Wallpaper Engine 属性栏一键挂载自定义动态视频、底图、背景音乐与可选的本地伴侣数据面板。
 

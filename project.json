@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "明日方舟：终末地「祀 · 八达岭」主题 Wallpaper Engine Web 壁纸（v0.2.1）。支持自定义视频/静帧/音乐、音频频谱、多版式时钟星期、3D 视差倾角与可选本地伴侣数据面板。",
+  "description": "明日方舟：终末地「祀 · 八达岭」主题 Wallpaper Engine Web 壁纸（v0.2.1）。支持自定义 WebM 视频 / 静帧 / 音乐、音频频谱、多版式时钟星期、3D 视差倾角与可选本地伴侣数据面板。源码、动态视频挂载说明与本地数据接口文档见 GitHub：https://github.com/Yuji6278/endfield-si-badaling-terminal",
   "file": "index.html",
   "general": {
     "supportsaudioprocessing": true,
