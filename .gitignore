@@ -1,0 +1,20 @@
+# 未授权/大体积第三方视频与本地替换媒体
+assets/video/*.mp4
+assets/video/*.webm
+assets/video/*.mkv
+assets/video/*.mov
+assets/video/*.avi
+assets/audio/*.flac
+assets/audio/*.wav
+
+# 本地私有状态桥接脚本（含本机端口与令牌，严禁提交）
+assets/js/bridge-*.js
+
+# 编辑器、缓存与临时产物
+.vite/
+node_modules/
+*.psd
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,443 @@
+@font-face {
+  font-family: 'CaladeaET';
+  src: url('assets/font/Caladea-Italic.ttf') format('truetype');
+  font-style: italic;
+}
+@font-face {
+  font-family: 'AmiriET';
+  src: url('assets/font/Amiri-Bold.ttf') format('truetype');
+  font-weight: bold;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #e8e6dc;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  --scheme-color: rgb(199, 209, 153);
+  --ink: #2e2a26;
+  --crimson: #7a2326;
+  --paper: #f6f3ea;
+  --gold: #c4a460;
+  --light-sans: 'Segoe UI Light', 'Bahnschrift', 'Segoe UI', sans-serif;
+  --display-serif: 'Bodoni MT', 'Georgia', serif;
+  --panel-text: 'Noto Serif SC', 'SimSun', 'Microsoft YaHei UI', serif;
+  --panel-numbers: 'Bahnschrift', 'Segoe UI', sans-serif;
+}
+
+#background {
+  position: absolute;
+  inset: 0;
+  background: #e8e6dc url('assets/image/shi_poster.jpg') center / cover no-repeat;
+}
+
+#background video, #background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(var(--media-offset, 0%)) scale(var(--media-scale, 1));
+}
+#background video {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+#background video[data-ready="true"] {
+  opacity: 1;
+}
+
+#slot-character {
+  position: absolute;
+  left: 46%;
+  top: 12%;
+  padding: 0.6vh 0.5vw;
+  background: #252525;
+  color: white;
+  font-size: 1.4vh;
+}
+
+#module-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.module-position {
+  position: absolute;
+  left: var(--module-x);
+  top: var(--module-y);
+  width: max-content;
+  transform-origin: var(--module-origin-x, 0%) var(--module-origin-y, 0%);
+  transform: translate(calc(-1 * var(--module-origin-x, 0%)), calc(-1 * var(--module-origin-y, 0%))) scale(var(--module-scale, 1));
+}
+
+.module-tilt {
+  transform: perspective(85vh) rotateX(var(--panel-tilt-x, 0deg)) rotateY(var(--panel-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 140ms ease-out;
+}
+
+#week-position { --module-x: 3.2%; --module-y: 6.2%; --module-scale: 0.8; }
+#panel-week {
+  position: relative;
+  font-size: 5.6vh;
+}
+#panel-week svg { display: block; }
+#panel-week::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 23.71vw;
+  height: 13.77vh;
+  background: radial-gradient(closest-side, rgba(240,240,240,0.50) 0%, rgba(240,240,240,0.47) 33%, rgba(240,240,240,0.35) 50%, rgba(240,240,240,0.15) 67%, rgba(240,240,240,0.027) 83%, rgba(240,240,240,0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+#stage[data-plate="off"] #panel-clock::before,
+#stage[data-plate="off"] #panel-week::before { display: none; }
+
+#clock-position { --module-x: 9.05%; --module-y: 54.7%; --module-scale: 1; }
+#panel-clock {
+  position: relative;
+  color: var(--ink);
+  font-family: var(--light-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow: 0 0.08vh 0.4vh rgba(246, 243, 234, 0.78);
+}
+#panel-clock::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20.55vw;
+  height: 45.34vh;
+  background: radial-gradient(closest-side, rgba(240,240,240,0.50) 0%, rgba(240,240,240,0.47) 33%, rgba(240,240,240,0.35) 50%, rgba(240,240,240,0.15) 67%, rgba(240,240,240,0.027) 83%, rgba(240,240,240,0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.clock-variant { display: grid; justify-items: center; row-gap: 1.05vh; width: 17.6vh; }
+.clock-b {
+  display: block;
+  position: relative;
+  width: 10.58vw;
+  height: 31.08vh;
+  row-gap: 0;
+  text-shadow: none;
+}
+.clock-b-date {
+  position: absolute;
+  left: 0.27vw;
+  top: 0;
+  font: bold 3.13vh/1 'AmiriET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-0.26vh);
+}
+.clock-b-hour {
+  position: absolute;
+  left: -0.63vw;
+  top: 5.01vh;
+  font: italic 13.56vh/1 'CaladeaET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-2.55vh);
+}
+.clock-b-colon {
+  position: absolute;
+  left: 8.17vw;
+  top: 9.39vh;
+  font: italic 9.25vh/1 'CaladeaET', Georgia, serif;
+  letter-spacing: 0;
+  color: #6D4444;
+  transform: translateY(-3.90vh);
+}
+.clock-b-minute {
+  position: absolute;
+  left: 1.64vw;
+  top: 16.06vh;
+  font: italic 14.74vh/1 'CaladeaET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-2.77vh);
+}
+.clock-b-line {
+  position: absolute;
+  left: 0;
+  top: 27.78vh;
+  width: 10.58vw;
+  height: 0.21vh;
+  background: #6D4444;
+}
+.clock-b-utc {
+  position: absolute;
+  left: 2.42vw;
+  top: 29.28vh;
+  font: bold 2.64vh/1 'AmiriET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-0.20vh);
+}
+.clock-b .clock-detail { position: absolute; right: 0; bottom: 0; }
+.clock-detail { font: 1.35vh / 1 var(--light-sans); letter-spacing: 0.08em; color: var(--crimson); }
+.clock-c {
+  display: block;
+  position: relative;
+  width: 10.04vw;
+  height: 29.21vh;
+  row-gap: 0;
+  text-shadow: none;
+}
+.clock-c-hour {
+  position: absolute;
+  left: 1.22vw;
+  top: 0;
+  font: italic 12.64vh/1 'CaladeaET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-2.44vh);
+}
+.clock-c-date {
+  position: absolute;
+  left: 1.21vw;
+  top: 11.89vh;
+  font: bold 2.42vh/1 'AmiriET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-0.23vh);
+}
+.clock-c-line {
+  position: absolute;
+  left: 0;
+  top: 14.36vh;
+  width: 10.04vw;
+  height: 0.21vh;
+  background: #6D4444;
+}
+.clock-c-utc {
+  position: absolute;
+  left: 2.75vw;
+  top: 15.65vh;
+  font: bold 1.98vh/1 'AmiriET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-0.24vh);
+}
+.clock-c-minute {
+  position: absolute;
+  left: 0.90vw;
+  top: 19.68vh;
+  font: italic 14.05vh/1 'CaladeaET', Georgia, serif;
+  letter-spacing: 0;
+  color: #2E2A26;
+  transform: translateY(-2.64vh);
+}
+.clock-c .clock-detail { position: absolute; right: 0; bottom: 0; }
+
+#data-position { --module-x: 67.15%; --module-y: 54.2%; --module-scale: 0.9; }
+
+#panel-data {
+  width: min(33vw, 60vh);
+  color: var(--ink);
+  font: 1.55vh / 1.15 var(--panel-text);
+  pointer-events: auto;
+}
+
+.panel-parts { position: relative; aspect-ratio: 1.82; transform-style: preserve-3d; }
+/* 数据面板投影，取自 refs/design/date-v1.psd「数据面板阴影」（已含图层不透明度）
+   PSD 里的形状几乎与卡片等大，原尺寸垫在下面只露 1px 边，故放大一圈并轻微模糊化掉形状硬角 */
+.panel-shadow {
+  position: absolute;
+  left: -4%;
+  top: -5%;
+  width: 108%;
+  height: 112%;
+  filter: blur(0.8vh);
+  pointer-events: none;
+}
+
+.panel-plate {
+  background-image: url('assets/image/panel_plates_atlas.jpg');
+  background-repeat: no-repeat;
+  background-size: calc(2752 / var(--sprite-w) * 100%) calc(1536 / var(--sprite-h) * 100%);
+  background-position: calc(var(--sprite-x) / (2752 - var(--sprite-w)) * 100%) calc(var(--sprite-y) / (1536 - var(--sprite-h)) * 100%);
+}
+
+.panel-plaque, .panel-stats, .panel-level, .panel-player, .panel-actions { position: absolute; }
+.panel-plaque {
+  --sprite-x: 418; --sprite-y: 192; --sprite-w: 149; --sprite-h: 811;
+  left: 0;
+  top: 0;
+  width: 7.1%;
+  height: 69%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85vh 0 0.8vh;
+  flex-direction: column;
+  clip-path: polygon(27% 0, 92% 0, 100% 2%, 100% 100%, 26% 100%, 0 95%, 0 5%);
+  color: #ead4a2;
+  background-color: var(--crimson);
+  transform: translateZ(1.1vh);
+}
+.panel-plaque > span:last-child {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 0.97vh / 1 var(--panel-numbers);
+  letter-spacing: 0.1em;
+}
+.panel-plaque-mark { padding: 0.1vh 0.14vh; border: 1px solid currentColor; font-size: 1.65vh; }
+
+.panel-stats {
+  --sprite-x: 614; --sprite-y: 192; --sprite-w: 1718; --sprite-h: 753;
+  left: 9.25%;
+  top: 0;
+  width: 81%;
+  height: 64.7%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  padding: 0.9vh 1.18vh;
+  clip-path: polygon(1% 0, 96.6% 0, 100% 7%, 100% 98%, 99% 100%, 1% 100%, 0 98%, 0 2%);
+  background-color: var(--paper);
+}
+.stat {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 3.35vh max-content 1fr;
+  grid-template-rows: max-content 0.52vh;
+  column-gap: 0.67vh;
+  row-gap: 0.44vh;
+  align-content: center;
+  align-items: center;
+}
+.stat-icon { grid-row: 1 / 3; width: 2.75vh; height: 2.75vh; justify-self: center; fill: var(--ink); }
+.stat label { grid-row: 1 / 3; font-size: 1.65vh; font-weight: 600; }
+.stat label small {
+  display: block;
+  margin-top: 0.2vh;
+  font: 1vh / 1 var(--panel-numbers);
+  letter-spacing: 0.07em;
+  color: #72695b;
+}
+.stat-value { grid-column: 3; justify-self: end; font: 2.05vh / 1 var(--panel-numbers); font-variant-numeric: tabular-nums; }
+.stat-value small { font-size: 0.86em; color: #776e62; }
+.stat-value[data-empty] { color: #817a6d; }
+.stat progress {
+  appearance: none;
+  -webkit-appearance: none;
+  grid-column: 3;
+  display: block;
+  width: 100%;
+  height: 0.52vh;
+  border: none;
+  border-radius: 1vh;
+  overflow: hidden;
+}
+.stat progress::-webkit-progress-bar { background: rgba(167, 164, 154, 0.47); }
+.stat progress::-webkit-progress-value {
+  background: radial-gradient(circle, #fcfbf7 10%, transparent 14%) left center / 21% 100% repeat-x,
+    linear-gradient(90deg, var(--meter-start, #d8c38c), var(--meter-end, #72c4aa));
+}
+#stamina { --meter-end: #c4a460; }
+#bp { --meter-start: #83b9aa; --meter-end: #62b89f; }
+
+.panel-level {
+  --sprite-x: 613; --sprite-y: 986; --sprite-w: 316; --sprite-h: 371;
+  left: 9.25%;
+  top: 68%;
+  width: 14.9%;
+  height: 32%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.52vh;
+  clip-path: polygon(13% 0, 100% 0, 100% 92%, 94% 100%, 0 100%, 0 7%);
+  background-color: #eae1c9;
+  transform: translateZ(0.75vh);
+}
+#account-level { font: 4.2vh / 0.93 var(--panel-numbers); font-variant-numeric: tabular-nums; }
+.panel-player {
+  --sprite-x: 973; --sprite-y: 986; --sprite-w: 1315; --sprite-h: 371;
+  left: 26.2%;
+  top: 68%;
+  width: 62.1%;
+  height: 32%;
+  border-radius: 0.36vh;
+  background-color: var(--paper);
+  transform: translateZ(0.4vh);
+  display: flex;
+  align-items: center;
+  padding: 0 27% 0 5%;
+}
+.account-identity { position: absolute; left: 7%; right: 28%; text-align: right; font-family: var(--panel-numbers); }
+#account-name { display: block; font: 600 2.05vh / 1.15 var(--panel-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-identity div { margin-top: 0.45vh; font-size: 1.38vh; font-variant-numeric: tabular-nums; }
+#account-avatar { position: absolute; right: 6.28%; top: 50%; transform: translateY(-50%); width: 18.15%; aspect-ratio: 1; object-fit: cover; }
+
+.panel-actions {
+  left: 90%;
+  right: 0;
+  top: 68%;
+  height: 32%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.51vh;
+  transform: translateZ(1.3vh);
+}
+.panel-actions button {
+  --sprite-x: 2330; --sprite-w: 207; --sprite-h: 101;
+  width: 100%;
+  height: 27.5%;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 100vh;
+  color: #f1d7a2;
+  background-color: var(--ink);
+  font: 600 1.52vh / 1 'Microsoft YaHei UI', sans-serif;
+  white-space: nowrap;
+}
+#account-login { --sprite-y: 992; }
+#panel-data[data-logged-in="false"] #account-login { --sprite-y: 1122; background-color: var(--crimson); }
+.panel-actions button:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+p { margin: 0; }
+
+#panel-audio {
+  --module-x: 50%; --module-y: 94%;
+  --module-origin-x: 50%; --module-origin-y: 100%;
+  width: 34vw;
+  height: 16vh;
+  position: absolute;
+}
+/* 外发光：对齐 PS 图层样式的「外发光」（白色·滤色·约 60%、大小 10px@2x）
+   CSS 的 blur 半径约为 PS 大小的一半，所以取 5px；canvas 像素级发光，GPU 直接合成 */
+#audio-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+}

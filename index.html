@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>终末地 祀 八达岭终端</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage">
+    <div id="background" aria-hidden="true">
+      <img id="bg-image" src="assets/image/shi_poster.jpg" alt="">
+      <video id="bg-video" poster="assets/image/shi_poster.jpg"
+             autoplay loop muted playsinline preload="auto"></video>
+      <span id="slot-character" hidden>Live2D 待接入</span>
+    </div>
+
+    <svg class="svg-definitions" width="0" height="0" aria-hidden="true">
+      <defs>
+        <mask id="panel-icon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2752" height="1536">
+          <image href="assets/image/panel_icons_atlas.jpg" width="2752" height="1536"></image>
+        </mask>
+      </defs>
+    </svg>
+
+    <div id="module-layer">
+      <section id="panel-audio" class="module-position" data-layout="bars" aria-label="音频频谱">
+        <canvas id="audio-canvas" aria-label="频谱"></canvas>
+      </section>
+      <div id="week-position" class="module-position">
+        <section id="panel-week" class="module-tilt" data-layout="vertical" aria-label="星期">
+          <svg role="img" lang="en">
+            <defs>
+              <clipPath id="weekday-letters"></clipPath>
+              <linearGradient id="weekday-ink">
+                <stop offset="0%" stop-color="#2E2A26"></stop>
+                <stop offset="52%" stop-color="#472826"></stop>
+                <stop offset="100%" stop-color="#7A2326"></stop>
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#weekday-letters)">
+              <rect fill="url(#weekday-ink)"></rect>
+              <image href="assets/image/week_ink_texture.jpg" preserveAspectRatio="none"></image>
+            </g>
+          </svg>
+        </section>
+      </div>
+      <div id="clock-position" class="module-position">
+        <section id="panel-clock" class="module-tilt" data-layout="v2" aria-label="日期时间">
+          <div class="clock-variant clock-b" data-clock-layout="v2">
+            <span class="clock-b-date" data-clock="date"></span>
+            <span class="clock-b-hour" data-clock="hour"></span>
+            <span class="clock-b-colon" aria-hidden="true">:</span>
+            <span class="clock-b-minute" data-clock="minute"></span>
+            <div class="clock-b-line"></div>
+            <span class="clock-b-utc">U T C + 8</span>
+            <span class="clock-detail" data-clock="detail" data-clock-optional hidden></span>
+          </div>
+          <div class="clock-variant clock-c" data-clock-layout="v1" hidden>
+            <span class="clock-c-hour" data-clock="hour"></span>
+            <span class="clock-c-date" data-clock="date"></span>
+            <div class="clock-c-line"></div>
+            <span class="clock-c-utc">U T C + 8</span>
+            <span class="clock-c-minute" data-clock="minute"></span>
+            <span class="clock-detail" data-clock="detail" data-clock-optional hidden></span>
+          </div>
+        </section>
+      </div>
+      <div id="data-position" class="module-position">
+        <section id="panel-data" class="module-tilt" aria-label="终末地账号数据">
+          <div class="panel-parts">
+            <img class="panel-shadow" src="assets/image/shadow_data_panel.png" alt="" aria-hidden="true">
+            <div class="panel-plate panel-plaque">
+              <span class="panel-plaque-mark" aria-hidden="true">终</span>
+              <span>OPERATIONAL MANUAL</span>
+            </div>
+            <div class="panel-plate panel-stats">
+              <div class="stat">
+                <svg class="stat-icon" viewBox="144 388 754 744" aria-hidden="true">
+                  <rect width="2752" height="1536" mask="url(#panel-icon-mask)"></rect>
+                </svg>
+                <label for="stamina">理智<small lang="en">SANITY</small></label>
+                <span id="stamina-value" class="stat-value"><span data-metric-current>—</span><small data-metric-limit></small></span>
+                <progress id="stamina" max="1" value="0"></progress>
+              </div>
+              <div class="stat">
+                <svg class="stat-icon" viewBox="986 464 780 656" aria-hidden="true">
+                  <rect width="2752" height="1536" mask="url(#panel-icon-mask)"></rect>
+                </svg>
+                <label for="daily">日常活跃<small lang="en">ACTIVITY</small></label>
+                <span id="daily-value" class="stat-value"><span data-metric-current>—</span><small data-metric-limit></small></span>
+                <progress id="daily" max="100" value="0"></progress>
+              </div>
+              <div class="stat">
+                <svg class="stat-icon" viewBox="1852 482 777 665" aria-hidden="true">
+                  <rect width="2752" height="1536" mask="url(#panel-icon-mask)"></rect>
+                </svg>
+                <label for="bp">通行证<small lang="en">PASS</small></label>
+                <span id="bp-value" class="stat-value"><span data-metric-current>—</span><small data-metric-limit></small></span>
+                <progress id="bp" max="60" value="0"></progress>
+              </div>
+            </div>
+            <div class="panel-plate panel-level">
+              <span>基地等级</span>
+              <strong id="account-level">—</strong>
+            </div>
+            <div class="panel-plate panel-player">
+              <div class="account-identity">
+                <strong id="account-name">未连接伴侣</strong>
+                <div>UID <span id="account-uid">0000000000</span></div>
+              </div>
+              <img id="account-avatar" src="assets/image/avatar_none.png" alt="">
+            </div>
+            <div class="panel-actions">
+              <button class="panel-plate" id="account-login" type="button">未配置</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <audio id="bgm" loop preload="auto" hidden></audio>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/config-bridge.js"></script>
+  <script src="assets/js/auth-client.js"></script>
+  <script src="assets/js/weekday.js"></script>
+  <script src="assets/js/clock.js"></script>
+  <script src="assets/js/audio-reactive.js"></script>
+  <script src="assets/js/bgm.js"></script>
+  <script src="assets/js/character.js"></script>
+  <script src="assets/js/data-panel.js"></script>
+  <script src="assets/js/panel-tilt.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

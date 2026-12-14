@@ -1,0 +1,450 @@
+{
+  "contentrating": "Everyone",
+  "description": "明日方舟：终末地「祀 · 八达岭」主题 Wallpaper Engine Web 壁纸（v0.2.1）。支持自定义视频/静帧/音乐、音频频谱、多版式时钟星期、3D 视差倾角与可选本地伴侣数据面板。",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "schemecolor": {
+        "order": 1,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.78 0.82 0.6"
+      },
+      "title_week": {
+        "order": 10,
+        "text": "<big><b>星期",
+        "type": "text",
+        "value": ""
+      },
+      "week_show": {
+        "order": 11,
+        "text": "显示星期",
+        "type": "bool",
+        "value": true
+      },
+      "week_layout": {
+        "order": 12,
+        "text": "星期版式",
+        "type": "combo",
+        "value": "vertical",
+        "index": 1,
+        "options": [
+          {
+            "label": "横板",
+            "value": "horizontal"
+          },
+          {
+            "label": "竖版",
+            "value": "vertical"
+          }
+        ]
+      },
+      "week_offset_x": {
+        "order": 13,
+        "text": "X 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "week_offset_y": {
+        "order": 14,
+        "text": "Y 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "week_size": {
+        "order": 15,
+        "text": "大小",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.8,
+        "max": 1.2,
+        "step": 0.01,
+        "precision": 2,
+        "fraction": true
+      },
+      "title_clock": {
+        "order": 20,
+        "text": "<big><b>日期时间",
+        "type": "text",
+        "value": ""
+      },
+      "clock_show": {
+        "order": 21,
+        "text": "显示日期时间",
+        "type": "bool",
+        "value": true
+      },
+      "clock_layout": {
+        "order": 22,
+        "text": "日期时间版式",
+        "type": "combo",
+        "value": "v2",
+        "index": 1,
+        "options": [
+          {
+            "label": "版式1",
+            "value": "v1"
+          },
+          {
+            "label": "版式2",
+            "value": "v2"
+          }
+        ]
+      },
+      "clock_offset_x": {
+        "order": 23,
+        "text": "X 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "clock_offset_y": {
+        "order": 24,
+        "text": "Y 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "clock_size": {
+        "order": 25,
+        "text": "大小",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.8,
+        "max": 1.2,
+        "step": 0.01,
+        "precision": 2,
+        "fraction": true
+      },
+      "clock_format": {
+        "order": 26,
+        "text": "时间制式",
+        "type": "combo",
+        "value": "24",
+        "index": 0,
+        "options": [
+          {
+            "label": "24 小时",
+            "value": "24"
+          },
+          {
+            "label": "12 小时",
+            "value": "12"
+          }
+        ]
+      },
+      "clock_plate": {
+        "order": 27,
+        "text": "渐变白底",
+        "type": "bool",
+        "value": true
+      },
+      "title_audio": {
+        "order": 30,
+        "text": "<big><b>频谱",
+        "type": "text",
+        "value": ""
+      },
+      "audio_show": {
+        "order": 31,
+        "text": "显示频谱",
+        "type": "bool",
+        "value": true
+      },
+      "audio_offset_x": {
+        "order": 32,
+        "text": "X 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -50,
+        "max": 50,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      },
+      "audio_offset_y": {
+        "order": 33,
+        "text": "Y 偏移（%）",
+        "type": "slider",
+        "value": -1,
+        "min": -50,
+        "max": 50,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      },
+      "audio_size": {
+        "order": 34,
+        "text": "大小",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.6,
+        "max": 1.4,
+        "step": 0.05,
+        "precision": 2,
+        "fraction": true
+      },
+      "audio_sensitivity": {
+        "order": 37,
+        "text": "灵敏度",
+        "type": "slider",
+        "value": 1.6,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1,
+        "precision": 2,
+        "fraction": true
+      },
+      "audio_bars": {
+        "order": 38,
+        "text": "竖条数量",
+        "type": "slider",
+        "value": 120,
+        "min": 64,
+        "max": 128,
+        "step": 8,
+        "precision": 0,
+        "fraction": false
+      },
+      "audio_gap": {
+        "order": 39,
+        "text": "条间距（×条宽）",
+        "type": "slider",
+        "value": 0.35,
+        "min": 0.15,
+        "max": 1.0,
+        "step": 0.05,
+        "precision": 2,
+        "fraction": true
+      },
+      "audio_brightness": {
+        "order": 40,
+        "text": "亮度",
+        "type": "slider",
+        "value": 1.0,
+        "min": 1.0,
+        "max": 2.0,
+        "step": 0.05,
+        "precision": 2,
+        "fraction": true
+      },
+      "audio_gravity": {
+        "order": 42,
+        "text": "回落速度（重力）",
+        "type": "slider",
+        "value": 1.6,
+        "min": 0.5,
+        "max": 4.0,
+        "step": 0.05,
+        "precision": 2,
+        "fraction": true
+      },
+      "title_data": {
+        "order": 45,
+        "text": "<big><b>数据面板",
+        "type": "text",
+        "value": ""
+      },
+      "data_show": {
+        "order": 46,
+        "text": "显示数据面板",
+        "type": "bool",
+        "value": true
+      },
+      "data_offset_x": {
+        "order": 47,
+        "text": "X 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "data_offset_y": {
+        "order": 48,
+        "text": "Y 偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 0.5,
+        "precision": 1,
+        "fraction": true
+      },
+      "data_size": {
+        "order": 49,
+        "text": "大小",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.8,
+        "max": 1.2,
+        "step": 0.01,
+        "precision": 2,
+        "fraction": true
+      },
+      "companion_url": {
+        "order": 50,
+        "text": "本地数据接口（留空不连接，要求见 README.md）",
+        "type": "textinput",
+        "value": ""
+      },
+      "update_data": {
+        "order": 51,
+        "text": "更新数据",
+        "type": "bool",
+        "value": false
+      },
+      "title_char": {
+        "order": 55,
+        "text": "<big><b>背景与角色",
+        "type": "text",
+        "value": ""
+      },
+      "char_type": {
+        "order": 56,
+        "text": "背景模式",
+        "type": "combo",
+        "value": "video",
+        "index": 0,
+        "options": [
+          {
+            "label": "动态视频（无视频时自动静帧）",
+            "value": "video"
+          },
+          {
+            "label": "静帧图片",
+            "value": "image"
+          },
+          {
+            "label": "Live2D（未接入）",
+            "value": "live2d"
+          }
+        ]
+      },
+      "custom_video": {
+        "order": 57,
+        "text": "自定义背景视频（支持 WebM）",
+        "type": "file",
+        "fileType": "video",
+        "value": ""
+      },
+      "custom_image": {
+        "order": 58,
+        "text": "自定义静帧底图（留空用默认图）",
+        "type": "file",
+        "fileType": "image",
+        "value": ""
+      },
+      "char_scale": {
+        "order": 59,
+        "text": "缩放",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.6,
+        "max": 1.4,
+        "step": 0.05,
+        "precision": 2,
+        "fraction": true
+      },
+      "char_offset_x": {
+        "order": 60,
+        "text": "水平偏移（%）",
+        "type": "slider",
+        "value": 0,
+        "min": -20,
+        "max": 20,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      },
+      "title_tilt": {
+        "order": 65,
+        "text": "<big><b>面板倾角",
+        "type": "text",
+        "value": ""
+      },
+      "tilt_sensitivity_x": {
+        "order": 66,
+        "text": "横向灵敏度",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.1,
+        "precision": 2,
+        "fraction": true
+      },
+      "tilt_sensitivity_y": {
+        "order": 67,
+        "text": "纵向灵敏度",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.1,
+        "precision": 2,
+        "fraction": true
+      },
+      "title_bgm": {
+        "order": 70,
+        "text": "<big><b>背景音乐",
+        "type": "text",
+        "value": ""
+      },
+      "bgm_enabled": {
+        "order": 71,
+        "text": "播放",
+        "type": "bool",
+        "value": true
+      },
+      "bgm_volume": {
+        "order": 72,
+        "text": "音量（%）",
+        "type": "slider",
+        "value": 35,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      },
+      "custom_bgm": {
+        "order": 73,
+        "text": "音乐文件名（留空用内置，要求见 README.md）",
+        "type": "textinput",
+        "value": ""
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "tags": [
+    "Anime"
+  ],
+  "title": "终末地 祀 八达岭终端",
+  "type": "web",
+  "version": 1,
+  "visibility": "public"
+}
